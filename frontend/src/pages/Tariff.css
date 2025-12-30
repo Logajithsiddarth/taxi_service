@@ -1,0 +1,257 @@
+.tariff-page {
+  min-height: 80vh;
+  padding: 2rem 0 4rem;
+  background: #f5f5f5;
+}
+
+.tariff-page .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  padding: 1rem 0;
+  margin-bottom: 1rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.breadcrumb a {
+  color: #2196F3;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+  color: #FFA500;
+  text-decoration: underline;
+}
+
+.breadcrumb-separator {
+  margin: 0 0.5rem;
+  color: #999;
+}
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  color: #2c3e50;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Tariff Table Section */
+.tariff-table-section {
+  margin-bottom: 4rem;
+}
+
+.table-title {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.table-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tariff-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tariff-table thead {
+  background: #9C27B0;
+  color: white;
+}
+
+.tariff-table th {
+  padding: 1.2rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.tariff-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tariff-table tbody tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.tariff-table tbody tr:nth-child(odd) {
+  background: white;
+}
+
+.tariff-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.tariff-table td {
+  padding: 1.2rem 1rem;
+  color: #666;
+  font-size: 1rem;
+}
+
+.vehicle-type-cell {
+  color: #2c3e50;
+}
+
+.vehicle-type-cell strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Terms and Conditions Section */
+.terms-section {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.terms-heading {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.terms-subheading {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.vehicle-assignment {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.assignment-item {
+  color: #666;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.assignment-item strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.terms-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.terms-list li {
+  color: #666;
+  line-height: 1.6;
+  font-size: 1rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.terms-list li::before {
+  content: '•';
+  color: #FFA500;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .table-title,
+  .terms-heading {
+    font-size: 1.5rem;
+  }
+
+  .tariff-table {
+    font-size: 0.9rem;
+  }
+
+  .tariff-table th,
+  .tariff-table td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .terms-section {
+    padding: 1.5rem;
+  }
+
+  .vehicle-assignment {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .tariff-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .tariff-table thead,
+  .tariff-table tbody,
+  .tariff-table tr,
+  .tariff-table td {
+    display: block;
+  }
+
+  .tariff-table thead {
+    display: none;
+  }
+
+  .tariff-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1rem;
+    background: white;
+  }
+
+  .tariff-table td {
+    padding: 0.5rem 0;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .tariff-table td:last-child {
+    border-bottom: none;
+  }
+
+  .tariff-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}

@@ -1,0 +1,261 @@
+.footer {
+  width: 100%;
+}
+
+/* CTA Section - Yellow/Orange */
+.footer-cta {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer-cta h2 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+
+.footer-cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-cta-call {
+  background: #FFD700;
+  color: #2c3e50;
+  padding: 1rem 2.5rem;
+  border: 2px solid #2c3e50;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.btn-cta-call:hover {
+  background: #2c3e50;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-cta-whatsapp {
+  background: white;
+  color: #2c3e50;
+  padding: 1rem 2.5rem;
+  border: 2px solid #2c3e50;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-cta-whatsapp:hover {
+  background: #25D366;
+  color: white;
+  border-color: #25D366;
+  transform: translateY(-2px);
+}
+
+.btn-cta-whatsapp .whatsapp-icon {
+  font-size: 1.2rem;
+}
+
+/* Main Footer - White */
+.footer-main {
+  background: white;
+  padding: 4rem 2rem;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+}
+
+/* Left Side - Logo */
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer-logo-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid #2c3e50;
+  background: #FFD700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+}
+
+.logo-text-top {
+  font-size: 0.7rem;
+  color: #2c3e50;
+  font-weight: 600;
+  position: absolute;
+  top: 10px;
+  text-align: center;
+}
+
+.logo-text-curved {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.logo-text-straight {
+  font-size: 1rem;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.footer-description {
+  color: #666;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #2c3e50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  background: #FFA500;
+  transform: translateY(-3px);
+}
+
+/* Right Side - Cities */
+.footer-right h3 {
+  color: #2c3e50;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.cities-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.city-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.city-item {
+  color: #666;
+  font-size: 0.9rem;
+  padding: 0.3rem 0;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.city-item:hover {
+  color: #FFA500;
+}
+
+/* Bottom Footer - Gray */
+.footer-bottom {
+  background: #f5f5f5;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.footer-bottom-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #666;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #FFA500;
+}
+
+.footer-copyright {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.developer-link {
+  color: #2196F3;
+  text-decoration: none;
+}
+
+.developer-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 968px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .cities-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-cta h2 {
+    font-size: 1.5rem;
+  }
+
+  .cities-columns {
+    grid-template-columns: 1fr;
+  }
+}
