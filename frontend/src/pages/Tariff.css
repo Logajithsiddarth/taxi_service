@@ -47,71 +47,152 @@
   margin: 0;
 }
 
-/* Tariff Table Section */
-.tariff-table-section {
+/* Tariff Cards Section */
+.tariff-cards-section {
   margin-bottom: 4rem;
 }
 
 .table-title {
   font-size: 2rem;
   color: #2c3e50;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   font-weight: 600;
 }
 
-.table-container {
+.tariff-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.tariff-card {
   background: white;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  border: 2px solid transparent;
 }
 
-.tariff-table {
-  width: 100%;
-  border-collapse: collapse;
+.tariff-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-.tariff-table thead {
-  background: #9C27B0;
+.tariff-card.best-choice {
+  border-color: #4CAF50;
+}
+
+.best-choice-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #4CAF50;
   color: white;
-}
-
-.tariff-table th {
-  padding: 1.2rem 1rem;
-  text-align: left;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.best-choice-badge .checkmark {
   font-size: 1rem;
+  font-weight: bold;
 }
 
-.tariff-table tbody tr {
-  border-bottom: 1px solid #e0e0e0;
+.vehicle-image-container {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #f5f5f5;
+  position: relative;
 }
 
-.tariff-table tbody tr:nth-child(even) {
+.vehicle-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.tariff-card:hover .vehicle-image {
+  transform: scale(1.05);
+}
+
+.vehicle-details {
+  padding: 1.5rem;
+}
+
+.vehicle-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 0.5rem 0;
+}
+
+.vehicle-subtitle {
+  font-size: 0.9rem;
+  color: #999;
+  margin: 0 0 1rem 0;
+}
+
+.pricing-box {
   background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
 }
 
-.tariff-table tbody tr:nth-child(odd) {
-  background: white;
+.pricing-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
 }
 
-.tariff-table tbody tr:last-child {
-  border-bottom: none;
+.pricing-item:last-child {
+  margin-bottom: 0;
 }
 
-.tariff-table td {
-  padding: 1.2rem 1rem;
+.pricing-label {
   color: #666;
-  font-size: 1rem;
+  font-size: 0.9rem;
 }
 
-.vehicle-type-cell {
-  color: #2c3e50;
-}
-
-.vehicle-type-cell strong {
+.pricing-value {
   color: #2c3e50;
   font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.vehicle-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.spec-icon {
+  font-size: 1.1rem;
+  width: 24px;
+  text-align: center;
+}
+
+.spec-text {
+  flex: 1;
 }
 
 /* Terms and Conditions Section */
@@ -193,13 +274,9 @@
     font-size: 1.5rem;
   }
 
-  .tariff-table {
-    font-size: 0.9rem;
-  }
-
-  .tariff-table th,
-  .tariff-table td {
-    padding: 0.75rem 0.5rem;
+  .tariff-cards-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
   .terms-section {
@@ -212,46 +289,15 @@
 }
 
 @media (max-width: 600px) {
-  .tariff-table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+  .tariff-cards-container {
+    grid-template-columns: 1fr;
   }
 
-  .tariff-table thead,
-  .tariff-table tbody,
-  .tariff-table tr,
-  .tariff-table td {
-    display: block;
+  .vehicle-image-container {
+    height: 180px;
   }
 
-  .tariff-table thead {
-    display: none;
-  }
-
-  .tariff-table tr {
-    margin-bottom: 1rem;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 1rem;
-    background: white;
-  }
-
-  .tariff-table td {
-    padding: 0.5rem 0;
-    text-align: left;
-    border-bottom: 1px solid #f0f0f0;
-  }
-
-  .tariff-table td:last-child {
-    border-bottom: none;
-  }
-
-  .tariff-table td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    color: #2c3e50;
-    display: block;
-    margin-bottom: 0.25rem;
+  .vehicle-details {
+    padding: 1.25rem;
   }
 }

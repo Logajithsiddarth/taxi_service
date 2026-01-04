@@ -129,7 +129,7 @@ const BookingForm = ({ defaultPickup = '', defaultDrop = '' }) => {
       newErrors.returnDate = 'Return date is required';
     }
 
-    if (!formData.vehicleType || formData.vehicleType === 'Select vehicle type') {
+    if (!formData.vehicleType || formData.vehicleType === '') {
       newErrors.vehicleType = 'Please select a vehicle type';
     }
 
@@ -138,17 +138,30 @@ const BookingForm = ({ defaultPickup = '', defaultDrop = '' }) => {
   };
 
   // Get vehicle rate per km
-  const getVehicleRate = (vehicleType) => {
+  const getVehicleRate = (vehicleType, bookingType = 'one-way') => {
     const rates = {
-      'Hatchback': 12,
-      'Sedan': 14,
-      'SUV': 19,
-      'Premium Sedan': 16,
-      'Premium SUV': 20,
-      'ETIOS': 14,
-      'INNOVA': 20
+      'Sedan': {
+        'one-way': 14,
+        'round-trip': 13
+      },
+      'ETIOS': {
+        'one-way': 14,
+        'round-trip': 13
+      },
+      'SUV': {
+        'one-way': 19,
+        'round-trip': 18
+      },
+      'INNOVA': {
+        'one-way': 23,
+        'round-trip': 21
+      },
+      'Innova Crysta': {
+        'one-way': 23,
+        'round-trip': 21
+      }
     };
-    return rates[vehicleType] || 14;
+    return rates[vehicleType]?.[bookingType] || rates[vehicleType]?.['one-way'] || 14;
   };
 
   // Format duration
@@ -210,12 +223,30 @@ const BookingForm = ({ defaultPickup = '', defaultDrop = '' }) => {
       if (response.data) {
         const distance = response.data.distance || 0;
         const durationMinutes = response.data.duration || 0;
-        const ratePerKm = getVehicleRate(formData.vehicleType);
+        
+        // Check minimum distance requirement (130 km for one-way)
+        const MIN_DISTANCE = 130;
+        
+        // For round trip, check the one-way distance (not doubled)
+        // Minimum distance applies to one-way distance
+        if (distance < MIN_DISTANCE) {
+          setErrors({ 
+            general: `Minimum distance is ${MIN_DISTANCE}km` 
+          });
+          setLoading(false);
+          return;
+        }
+        
+        const ratePerKm = getVehicleRate(formData.vehicleType, formData.bookingType);
+        
+        // Get driver fare for the selected vehicle
+        const selectedVehicle = vehicleData.find(v => v.type === formData.vehicleType);
+        const driverFare = selectedVehicle ? selectedVehicle.driverFare : 400;
         
         // For round trip, double the distance
         const totalDistance = formData.bookingType === 'round-trip' ? distance * 2 : distance;
         const totalDuration = formData.bookingType === 'round-trip' ? durationMinutes * 2 : durationMinutes;
-        const totalFare = Math.round(totalDistance * ratePerKm);
+        const totalFare = Math.round(totalDistance * ratePerKm) + driverFare;
 
         setTripEstimation({
           totalDistance: Math.round(totalDistance),
@@ -247,16 +278,56 @@ const BookingForm = ({ defaultPickup = '', defaultDrop = '' }) => {
     '9:00 PM', '9:30 PM', '10:00 PM', '10:30 PM', '11:00 PM', '11:30 PM'
   ];
 
-  const vehicleTypes = [
-    'Select vehicle type',
-    'ETIOS',
-    'Sedan',
-    'SUV',
-    'INNOVA',
-    'Hatchback',
-    'Premium Sedan',
-    'Premium SUV'
+  // Vehicle data with images and fare details
+  const vehicleData = [
+    {
+      type: 'ETIOS',
+      image: '/images/cars/etios.png',
+      ratePerKm: {
+        'one-way': 14,
+        'round-trip': 13
+      },
+      driverFare: 400
+    },
+    {
+      type: 'Sedan',
+      image: '/images/cars/sedan.png',
+      ratePerKm: {
+        'one-way': 14,
+        'round-trip': 13
+      },
+      driverFare: 400
+    },
+    {
+      type: 'SUV',
+      image: '/images/cars/suv.png',
+      ratePerKm: {
+        'one-way': 19,
+        'round-trip': 18
+      },
+      driverFare: 400
+    },
+    {
+      type: 'INNOVA',
+      image: '/images/cars/innova.png',
+      ratePerKm: {
+        'one-way': 23,
+        'round-trip': 21
+      },
+      driverFare: 500
+    }
   ];
+
+  // Calculate fare for a vehicle based on distance
+  const calculateVehicleFare = (vehicle, distance) => {
+    const rate = vehicle.ratePerKm[formData.bookingType] || vehicle.ratePerKm['one-way'];
+    const totalDistance = formData.bookingType === 'round-trip' ? distance * 2 : distance;
+    const fare = Math.round(totalDistance * rate) + vehicle.driverFare;
+    return fare;
+  };
+
+  // Get minimum distance for fare calculation (130km)
+  const MIN_DISTANCE = 130;
 
   // Set default date to today
   const today = new Date().toISOString().split('T')[0];
@@ -310,10 +381,11 @@ const BookingForm = ({ defaultPickup = '', defaultDrop = '' }) => {
       {errors.general && (
         <div className="error-message">{errors.general}</div>
       )}
+      <h2 className="booking-form-title">Booking Form</h2>
       <form onSubmit={handleGetTravelFare} className="booking-form">
         {/* Booking Type */}
         <div className="form-group booking-type-group">
-          <label>Booking Type</label>
+          <label className="booking-type-label">Trip Type</label>
           <div className="radio-buttons">
             <label className="radio-label">
               <input
@@ -338,184 +410,239 @@ const BookingForm = ({ defaultPickup = '', defaultDrop = '' }) => {
           </div>
         </div>
 
-        {/* Name */}
-        <div className="form-group">
-          <label>Name</label>
-          <input
-            type="text"
-            required
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="Full name"
-            className={errors.name ? 'error' : ''}
-          />
-          {errors.name && <span className="field-error">{errors.name}</span>}
-        </div>
-
-        {/* Mobile */}
-        <div className="form-group">
-          <label>Mobile No</label>
-          <input
-            type="tel"
-            required
-            value={formData.mobile}
-            onChange={(e) => {
-              const value = e.target.value.replace(/\D/g, '').slice(0, 10);
-              setFormData({ ...formData, mobile: value });
-            }}
-            placeholder="Mobile Number"
-            className={errors.mobile ? 'error' : ''}
-          />
-          {errors.mobile && <span className="field-error">{errors.mobile}</span>}
-        </div>
-
-        {/* Pickup Location */}
-        <div className="form-group" ref={pickupInputRef}>
-          <label>Enter Pickup Location:</label>
-          <input
-            type="text"
-            required
-            value={formData.pickupLocation}
-            onChange={(e) => handlePickupLocationChange(e.target.value)}
-            onFocus={() => {
-              if (formData.pickupLocation.length >= 2) {
-                setShowPickupSuggestions(true);
-              }
-            }}
-            placeholder="Pickup"
-            className={errors.pickupLocation ? 'error' : ''}
-          />
-          {errors.pickupLocation && <span className="field-error">{errors.pickupLocation}</span>}
-          {showPickupSuggestions && pickupSuggestions.length > 0 && (
-            <div className="suggestions-dropdown">
-              {pickupSuggestions.map((suggestion, index) => (
-                <div
-                  key={index}
-                  className="suggestion-item"
-                  onClick={() => {
-                    setFormData(prev => ({ ...prev, pickupLocation: suggestion }));
-                    setShowPickupSuggestions(false);
-                    setPickupSuggestions([]);
-                  }}
-                >
-                  {suggestion}
+        {/* Two Column Layout */}
+        <div className="form-two-columns">
+          {/* Left Column */}
+          <div className="form-column">
+            {/* Pickup Location */}
+            <div className="form-group" ref={pickupInputRef}>
+              <label className="label-with-icon">
+                <span className="icon">📍</span>
+                Pick-up Location <span className="required-asterisk">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.pickupLocation}
+                onChange={(e) => handlePickupLocationChange(e.target.value)}
+                onFocus={() => {
+                  if (formData.pickupLocation.length >= 2) {
+                    setShowPickupSuggestions(true);
+                  }
+                }}
+                placeholder="Enter a location"
+                className={errors.pickupLocation ? 'error location-input' : 'location-input'}
+              />
+              {errors.pickupLocation && <span className="field-error">{errors.pickupLocation}</span>}
+              {showPickupSuggestions && pickupSuggestions.length > 0 && (
+                <div className="suggestions-dropdown">
+                  {pickupSuggestions.map((suggestion, index) => (
+                    <div
+                      key={index}
+                      className="suggestion-item"
+                      onClick={() => {
+                        setFormData(prev => ({ ...prev, pickupLocation: suggestion }));
+                        setShowPickupSuggestions(false);
+                        setPickupSuggestions([]);
+                      }}
+                    >
+                      {suggestion}
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
-          )}
-        </div>
 
-        {/* Drop Location */}
-        <div className="form-group" ref={dropInputRef}>
-          <label>Enter Drop Location:</label>
-          <input
-            type="text"
-            required
-            value={formData.dropLocation}
-            onChange={(e) => handleDropLocationChange(e.target.value)}
-            onFocus={() => {
-              if (formData.dropLocation.length >= 2) {
-                setShowDropSuggestions(true);
-              }
-            }}
-            placeholder="Drop"
-            className={errors.dropLocation ? 'error' : ''}
-          />
-          {errors.dropLocation && <span className="field-error">{errors.dropLocation}</span>}
-          {showDropSuggestions && dropSuggestions.length > 0 && (
-            <div className="suggestions-dropdown">
-              {dropSuggestions.map((suggestion, index) => (
-                <div
-                  key={index}
-                  className="suggestion-item"
-                  onClick={() => {
-                    setFormData(prev => ({ ...prev, dropLocation: suggestion }));
-                    setShowDropSuggestions(false);
-                    setDropSuggestions([]);
-                  }}
-                >
-                  {suggestion}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Pickup Time and Date */}
-        <div className="form-row">
-          <div className="form-group">
-            <label>Pick-Up Time</label>
-            <select
-              value={formData.pickupTime}
-              onChange={(e) => setFormData({ ...formData, pickupTime: e.target.value })}
-              className={errors.pickupTime ? 'error' : ''}
-            >
-              {timeOptions.map(time => (
-                <option key={time} value={time}>{time}</option>
-              ))}
-            </select>
-            {errors.pickupTime && <span className="field-error">{errors.pickupTime}</span>}
-          </div>
-          <div className="form-group">
-            <label>Pick-Up Date</label>
-            <input
-              type="date"
-              required
-              value={formData.pickupDate}
-              onChange={(e) => {
-                const newDate = e.target.value;
-                setFormData({ 
-                  ...formData, 
-                  pickupDate: newDate,
-                  returnDate: formData.bookingType === 'round-trip' && 
-                    (!formData.returnDate || formData.returnDate < newDate) 
-                    ? newDate 
-                    : formData.returnDate
-                });
-              }}
-              min={today}
-              className={errors.pickupDate ? 'error' : ''}
-            />
-            {errors.pickupDate && <span className="field-error">{errors.pickupDate}</span>}
-          </div>
-          {formData.bookingType === 'round-trip' && (
+            {/* Phone Number */}
             <div className="form-group">
-              <label>Return Date</label>
+              <label className="label-with-icon">
+                <span className="icon">📞</span>
+                Phone Number <span className="required-asterisk">*</span>
+              </label>
+              <input
+                type="tel"
+                required
+                value={formData.mobile}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                  setFormData({ ...formData, mobile: value });
+                }}
+                placeholder="Enter your phone number"
+                className={errors.mobile ? 'error' : ''}
+              />
+              {errors.mobile && <span className="field-error">{errors.mobile}</span>}
+            </div>
+
+            {/* Pick-up Time or Return Date (for round trip) */}
+            {formData.bookingType === 'round-trip' ? (
+              <div className="form-group">
+                <label className="label-with-icon">
+                  <span className="icon">📅</span>
+                  Return Date <span className="required-asterisk">*</span>
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={formData.returnDate}
+                  onChange={(e) => setFormData({ ...formData, returnDate: e.target.value })}
+                  min={formData.pickupDate || today}
+                  className={errors.returnDate ? 'error date-input' : 'date-input'}
+                />
+                {errors.returnDate && <span className="field-error">{errors.returnDate}</span>}
+              </div>
+            ) : (
+              <div className="form-group">
+                <label className="label-with-icon">
+                  <span className="icon">🕐</span>
+                  Pick-up Time
+                </label>
+                <select
+                  value={formData.pickupTime}
+                  onChange={(e) => setFormData({ ...formData, pickupTime: e.target.value })}
+                  className={errors.pickupTime ? 'error time-input' : 'time-input'}
+                >
+                  {timeOptions.map(time => (
+                    <option key={time} value={time}>{time}</option>
+                  ))}
+                </select>
+                {errors.pickupTime && <span className="field-error">{errors.pickupTime}</span>}
+              </div>
+            )}
+          </div>
+
+          {/* Right Column */}
+          <div className="form-column">
+            {/* Drop Location */}
+            <div className="form-group" ref={dropInputRef}>
+              <label className="label-with-icon">
+                <span className="icon">📍</span>
+                Drop-up Location <span className="required-asterisk">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.dropLocation}
+                onChange={(e) => handleDropLocationChange(e.target.value)}
+                onFocus={() => {
+                  if (formData.dropLocation.length >= 2) {
+                    setShowDropSuggestions(true);
+                  }
+                }}
+                placeholder="Enter a location"
+                className={errors.dropLocation ? 'error location-input' : 'location-input'}
+              />
+              {errors.dropLocation && <span className="field-error">{errors.dropLocation}</span>}
+              {showDropSuggestions && dropSuggestions.length > 0 && (
+                <div className="suggestions-dropdown">
+                  {dropSuggestions.map((suggestion, index) => (
+                    <div
+                      key={index}
+                      className="suggestion-item"
+                      onClick={() => {
+                        setFormData(prev => ({ ...prev, dropLocation: suggestion }));
+                        setShowDropSuggestions(false);
+                        setDropSuggestions([]);
+                      }}
+                    >
+                      {suggestion}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Pick-up Date */}
+            <div className="form-group">
+              <label className="label-with-icon">
+                <span className="icon">📅</span>
+                Pick-up Date <span className="required-asterisk">*</span>
+              </label>
               <input
                 type="date"
                 required
-                value={formData.returnDate}
-                onChange={(e) => setFormData({ ...formData, returnDate: e.target.value })}
-                min={formData.pickupDate || today}
-                className={errors.returnDate ? 'error' : ''}
+                value={formData.pickupDate}
+                onChange={(e) => {
+                  const newDate = e.target.value;
+                  setFormData({ 
+                    ...formData, 
+                    pickupDate: newDate,
+                    returnDate: formData.bookingType === 'round-trip' && 
+                      (!formData.returnDate || formData.returnDate < newDate) 
+                      ? newDate 
+                      : formData.returnDate
+                  });
+                }}
+                min={today}
+                className={errors.pickupDate ? 'error date-input' : 'date-input'}
               />
-              {errors.returnDate && <span className="field-error">{errors.returnDate}</span>}
+              {errors.pickupDate && <span className="field-error">{errors.pickupDate}</span>}
             </div>
-          )}
+
+            {/* Pick-up Time (for round trip) */}
+            {formData.bookingType === 'round-trip' && (
+              <div className="form-group">
+                <label className="label-with-icon">
+                  <span className="icon">🕐</span>
+                  Pick-up Time
+                </label>
+                <select
+                  value={formData.pickupTime}
+                  onChange={(e) => setFormData({ ...formData, pickupTime: e.target.value })}
+                  className={errors.pickupTime ? 'error time-input' : 'time-input'}
+                >
+                  {timeOptions.map(time => (
+                    <option key={time} value={time}>{time}</option>
+                  ))}
+                </select>
+                {errors.pickupTime && <span className="field-error">{errors.pickupTime}</span>}
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Vehicle Type */}
-        <div className="form-group">
-          <label>Select Car:</label>
-          <select
-            value={formData.vehicleType}
-            onChange={(e) => setFormData({ ...formData, vehicleType: e.target.value })}
-            required
-            className={errors.vehicleType ? 'error' : ''}
-          >
-            {vehicleTypes.map((type, index) => (
-              <option key={index} value={type === 'Select vehicle type' ? '' : type}>
-                {type}
-              </option>
-            ))}
-          </select>
-          {errors.vehicleType && <span className="field-error">{errors.vehicleType}</span>}
+        {/* Name and Vehicle Type - Full Width */}
+        <div className="form-full-width-row">
+          <div className="form-group">
+            <label>Name</label>
+            <input
+              type="text"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              placeholder="Full name"
+              className={errors.name ? 'error' : ''}
+            />
+            {errors.name && <span className="field-error">{errors.name}</span>}
+          </div>
+
+          <div className="form-group">
+            <label>Select Car:</label>
+            <select
+              value={formData.vehicleType}
+              onChange={(e) => setFormData({ ...formData, vehicleType: e.target.value })}
+              required
+              className={errors.vehicleType ? 'error' : ''}
+            >
+              <option value="">Select vehicle type</option>
+              {vehicleData.map((vehicle) => (
+                <option key={vehicle.type} value={vehicle.type}>
+                  {vehicle.type}
+                </option>
+              ))}
+            </select>
+            {errors.vehicleType && <span className="field-error">{errors.vehicleType}</span>}
+          </div>
         </div>
 
         {/* Submit Button */}
         <button type="submit" className="btn-get-fare" disabled={loading}>
           {loading ? 'Processing...' : 'GET TRAVEL FARE'}
         </button>
+
+        {/* Footer Text */}
+        <div className="booking-form-footer">
+          Best prices guaranteed • 24/7 customer support • Verified drivers
+        </div>
       </form>
 
       {/* Trip Estimation */}

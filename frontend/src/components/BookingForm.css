@@ -1,14 +1,25 @@
 .booking-form-card {
   background: white;
   border-radius: 12px;
-  padding: 2.5rem;
+  padding: 2rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.booking-form-title {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
 }
 
 .booking-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .form-group {
@@ -20,16 +31,37 @@
 .form-group label {
   font-weight: 600;
   color: #2c3e50;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-with-icon {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-with-icon .icon {
+  font-size: 1rem;
+}
+
+.required-asterisk {
+  color: #f44336;
 }
 
 .form-group input,
 .form-group select {
-  padding: 0.75rem;
+  padding: 0.7rem;
   border: 2px solid #e0e0e0;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: border-color 0.3s ease;
+  width: 100%;
 }
 
 .form-group input:focus,
@@ -38,8 +70,45 @@
   border-color: #FFA500;
 }
 
+.location-input {
+  border-color: #4CAF50 !important;
+}
+
+.location-input:focus {
+  border-color: #4CAF50 !important;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.date-input,
+.time-input {
+  position: relative;
+}
+
+.date-input::-webkit-calendar-picker-indicator,
+.time-input {
+  cursor: pointer;
+}
+
 .form-group input::placeholder {
   color: #999;
+}
+
+.form-two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-full-width-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
 }
 
 .form-row {
@@ -53,6 +122,13 @@
 }
 
 .booking-type-group {
+  margin-bottom: 0.5rem;
+}
+
+.booking-type-label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.95rem;
   margin-bottom: 0.5rem;
 }
 
@@ -92,8 +168,145 @@
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease;
-  align-self: flex-end;
+  align-self: center;
+  margin-top: 0.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.booking-form-footer {
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
   margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Vehicle Selection Cards */
+.vehicle-selection-group {
+  margin-top: 1rem;
+}
+
+.vehicle-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.vehicle-card {
+  background: #f8f9fa;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.vehicle-card:hover {
+  border-color: #2196F3;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+}
+
+.vehicle-card.selected {
+  border-color: #2196F3;
+  background: #f0f7ff;
+  box-shadow: 0 2px 12px rgba(33, 150, 243, 0.3);
+}
+
+.vehicle-card.error {
+  border-color: #f44336;
+}
+
+.vehicle-card-radio {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.vehicle-card-radio input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #2196F3;
+}
+
+.vehicle-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.vehicle-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.vehicle-card-image {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+.vehicle-card-fare {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.fare-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.fare-label {
+  color: #666;
+  font-weight: 500;
+}
+
+.fare-value {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.fare-row.total-fare {
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.fare-row.total-fare .fare-label {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.fare-row.total-fare .fare-value.total {
+  color: #9C27B0;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .btn-get-fare:hover {
@@ -385,6 +598,21 @@
     padding: 1.5rem;
   }
   
+  .booking-form-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .form-two-columns {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .form-full-width-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -394,8 +622,14 @@
     gap: 1rem;
   }
   
+  .vehicle-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
   .btn-get-fare {
     width: 100%;
+    max-width: 100%;
     align-self: stretch;
   }
 

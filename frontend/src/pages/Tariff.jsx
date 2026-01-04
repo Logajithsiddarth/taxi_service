@@ -5,34 +5,53 @@ import './Tariff.css';
 const Tariff = () => {
   const tariffData = [
     {
-      vehicleType: 'SEDAN',
-      oneWay: 'Rs.14/ KM',
-      roundTrip: 'Rs.13/KM',
-      additionalCharge: 'Toll, Permit & Parking'
-    },
-    {
-      vehicleType: 'ETIOS',
-      oneWay: 'Rs.14/ KM',
-      roundTrip: 'Rs.13/KM',
-      additionalCharge: 'Toll, Permit & Parking'
+      vehicleType: 'Sedan',
+      subtitle: 'Best for Solo & Couples',
+      oneWay: '₹14 / km',
+      roundTrip: '₹13 / km',
+      passengers: 'Up to 4 Passengers',
+      luggage: '3 Luggage Bags',
+      driverAllowance: '₹400 Driver Allowance',
+      // White Sedan (Maruti Suzuki Dzire style) - front three-quarter view
+      image: '/images/cars/sedan.png',
+      fallbackImage: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=90',
+      isBestChoice: false
     },
     {
       vehicleType: 'SUV',
-      oneWay: 'Rs.19/ KM',
-      roundTrip: 'Rs.17/KM',
-      additionalCharge: 'Toll, Permit & Parking'
+      subtitle: 'Most Popular Choice',
+      oneWay: '₹19 / km',
+      roundTrip: '₹18 / km',
+      passengers: 'Up to 5 Passengers',
+      luggage: '4 Luggage Bags',
+      driverAllowance: '₹400 Driver Allowance',
+      image: '/images/cars/suv.png',
+      fallbackImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=90',
+      isBestChoice: true
     },
     {
-      vehicleType: 'INNOVA',
-      oneWay: 'Rs.19/ KM',
-      roundTrip: 'Rs.18/KM',
-      additionalCharge: 'Toll, Permit & Parking'
+      vehicleType: 'Innova Crysta',
+      subtitle: 'Premium Comfort Ride',
+      oneWay: '₹23 / km',
+      roundTrip: '₹21 / km',
+      passengers: 'Up to 6 Passengers',
+      luggage: '5 Luggage Bags',
+      driverAllowance: '₹500 Driver Allowance',
+      image: '/images/cars/innova.png',
+      fallbackImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0f2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=90',
+      isBestChoice: false
     },
     {
-      vehicleType: 'CRYSTA',
-      oneWay: 'Rs.24/ KM',
-      roundTrip: 'Rs.20/KM',
-      additionalCharge: 'Toll, Permit & Parking'
+      vehicleType: 'ETIOS',
+      subtitle: 'Economical & Reliable',
+      oneWay: '₹14 / km',
+      roundTrip: '₹13 / km',
+      passengers: 'Up to 4 Passengers',
+      luggage: '3 Luggage Bags',
+      driverAllowance: '₹400 Driver Allowance',
+      image: '/images/cars/etios.png',
+      fallbackImage: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=90',
+      isBestChoice: false
     }
   ];
 
@@ -71,30 +90,66 @@ const Tariff = () => {
           <h1>Drop Taxi Tariff</h1>
         </div>
 
-        {/* Tariff Table */}
-        <div className="tariff-table-section">
+        {/* Tariff Cards */}
+        <div className="tariff-cards-section">
           <h2 className="table-title">Drop Taxi Tariff</h2>
-          <div className="table-container">
-            <table className="tariff-table">
-              <thead>
-                <tr>
-                  <th>Vehicle Type</th>
-                  <th>One Way</th>
-                  <th>Round Trip</th>
-                  <th>Additional Charge</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tariffData.map((row, index) => (
-                  <tr key={index}>
-                    <td className="vehicle-type-cell"><strong>{row.vehicleType}</strong></td>
-                    <td>{row.oneWay}</td>
-                    <td>{row.roundTrip}</td>
-                    <td>{row.additionalCharge}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="tariff-cards-container">
+            {tariffData.map((vehicle, index) => (
+              <div 
+                key={index} 
+                className={`tariff-card ${vehicle.isBestChoice ? 'best-choice' : ''}`}
+              >
+                {vehicle.isBestChoice && (
+                  <div className="best-choice-badge">
+                    <span className="checkmark">✓</span>
+                    <span>Best Choice</span>
+                  </div>
+                )}
+                <div className="vehicle-image-container">
+                  <img 
+                    src={vehicle.image} 
+                    alt={vehicle.vehicleType}
+                    className="vehicle-image"
+                    onError={(e) => {
+                      // If local image fails, use fallback image
+                      if (e.target.src !== vehicle.fallbackImage) {
+                        e.target.src = vehicle.fallbackImage;
+                      } else {
+                        e.target.src = 'https://via.placeholder.com/400x300?text=' + vehicle.vehicleType;
+                      }
+                    }}
+                  />
+                </div>
+                <div className="vehicle-details">
+                  <h3 className="vehicle-title">{vehicle.vehicleType}</h3>
+                  <p className="vehicle-subtitle">{vehicle.subtitle}</p>
+                  <div className="pricing-box">
+                    <div className="pricing-item">
+                      <span className="pricing-label">One Way:</span>
+                      <span className="pricing-value">{vehicle.oneWay}</span>
+                    </div>
+                    <div className="pricing-item">
+                      <span className="pricing-label">Round Trip:</span>
+                      <span className="pricing-value">{vehicle.roundTrip}</span>
+                    </div>
+                  </div>
+                  <div className="vehicle-specs">
+                    <div className="spec-item">
+                      <span className="spec-icon">👥</span>
+                      <span className="spec-text">{vehicle.passengers}</span>
+                    </div>
+                    <div className="spec-item">
+                      <span className="spec-icon">🧳</span>
+                      <span className="spec-text">{vehicle.luggage}</span>
+                    </div>
+                    <div className="spec-item">
+                      <span className="spec-icon">🚗</span>
+                      <span className="spec-text">{vehicle.driverAllowance}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
